@@ -30,13 +30,16 @@ def main():
         if text.lower() == "подписаться":
             SUBSCRIBERS.add(peer_id)
             send_message(vk, peer_id, "Вы подписались на учебную рассылку.")
+        elif text.lower() == "отписаться":
+            SUBSCRIBERS.discard(peer_id)
+            send_message(vk, peer_id, "Вы отписались от учебной рассылки.")
         elif text.lower().startswith("рассылка ") and user_id in ADMIN_IDS:
             announcement = text[9:]
             for subscriber_peer_id in SUBSCRIBERS:
                 send_message(vk, subscriber_peer_id, "Новость: " + announcement)
             send_message(vk, peer_id, f"Отправлено: {len(SUBSCRIBERS)}")
         else:
-            send_message(vk, peer_id, "Команды: подписаться. Админ: рассылка текст")
+            send_message(vk, peer_id, "Команды: подписаться, отписаться. Админ: рассылка текст")
 
 if __name__ == "__main__":
     main()
